@@ -96,8 +96,8 @@ function MonitoringMap() {
 
   useEffect(() => {
     Promise.all([
-      fetch("/data/lpd-freshwater-grid.json").then((response) => response.json()),
-      fetch("/data/world-110m.geojson").then((response) => response.json()),
+      fetch("./data/lpd-freshwater-grid.json").then((response) => response.json()),
+      fetch("./data/world-110m.geojson").then((response) => response.json()),
     ]).then(([coverageData, world]) => {
       setCoverage(coverageData);
       setLand(world.features.map((feature: { geometry: GeoGeometry }) => feature.geometry));
@@ -166,9 +166,9 @@ function RiverConnectivityMap() {
 
   useEffect(() => {
     Promise.all([
-      fetch("/data/ffr-major-rivers.json").then((response) => response.json()),
-      fetch("/data/world-110m.geojson").then((response) => response.json()),
-      fetch("/data/gdw-summary.json").then((response) => response.json()),
+      fetch("./data/ffr-major-rivers.json").then((response) => response.json()),
+      fetch("./data/world-110m.geojson").then((response) => response.json()),
+      fetch("./data/gdw-summary.json").then((response) => response.json()),
     ]).then(([riverData, world, damData]) => {
       setRivers(riverData);
       setLand(world.features.map((feature: { geometry: GeoGeometry }) => feature.geometry));
@@ -246,9 +246,9 @@ function FishRiverTrendMap() {
   const [view, setView] = useState({ x: 0, y: 0, w: 1000, h: 510 });
   const drag = useRef<{ x: number; y: number; viewX: number; viewY: number } | null>(null);
   useEffect(() => { Promise.all([
-    fetch("/data/fish-river-upstream.json").then((response) => response.json()),
-    fetch("/data/ffr-major-rivers.json").then((response) => response.json()),
-    fetch("/data/world-110m.geojson").then((response) => response.json()),
+    fetch("./data/fish-river-upstream.json").then((response) => response.json()),
+    fetch("./data/ffr-major-rivers.json").then((response) => response.json()),
+    fetch("./data/world-110m.geojson").then((response) => response.json()),
   ]).then(([fish, riverData, world]) => { setData(fish); setRivers(riverData); setLand(world.features.map((feature: { geometry: GeoGeometry }) => feature.geometry)); }); }, []);
   const points = useMemo(() => data?.points ?? [],[data]);
   const trendLabels = { decline: "下降", stable: "相对稳定", increase: "增长" };
@@ -288,8 +288,8 @@ function WaterbirdMap() {
   const [selected, setSelected] = useState<BirdPoint | null>(null);
   const [region, setRegion] = useState<string>("全部地区");
   useEffect(() => { Promise.all([
-    fetch("/data/freshwater-birds.json").then((r) => r.json()),
-    fetch("/data/world-110m.geojson").then((r) => r.json()),
+    fetch("./data/freshwater-birds.json").then((r) => r.json()),
+    fetch("./data/world-110m.geojson").then((r) => r.json()),
   ]).then(([birds, world]) => { setData(birds); setLand(world.features.map((f: { geometry: GeoGeometry }) => f.geometry)); }); }, []);
   const points = data?.points.filter((p) => region === "全部地区" || p.region === region) ?? [];
   const color = (p: BirdPoint) => layer === "trend" ? ({ decline: "#d36558", stable: "#73858a", increase: "#278e8b" }[p.category]) : p.span < 5 ? "#d7c7a7" : p.span < 10 ? "#e5ad55" : p.span < 20 ? "#6fa7a1" : "#185a65";
